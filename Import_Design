@@ -1,1 +1,39 @@
 #HOW to invoke the Innovus tool in the common UI MODE
+# Import Design
+
+## Purpose
+Import a gate-level netlist, libraries, constraints, and physical views
+before floorplanning.
+
+## Inputs
+- LEF/Tech LEF
+- Synthesized netlist
+- `.lib` / `.db` timing libraries
+- SDC constraints
+- MMMC views
+- UPF, if applicable
+
+## Configuration
+set init_top_cell ...
+set init_verilog ...
+set init_lef_file ...
+set init_mmmc_file ...
+set init_gnd_net VSS
+set init_power_net VDD
+
+## Import commands
+init_design
+saveDesign db/import_done.enc
+
+## Validation
+- Confirm top module and hierarchy
+- Check library availability
+- Check missing or black-box cells
+- Validate ports and PG nets
+- Verify MMRC/SDC mode associations
+- Run checkDesign and check_timing
+
+## Expected output
+- `import_done.enc`
+- Import log summary
+- Hierarchy and timing warnings
